@@ -132,9 +132,20 @@ def docs(request):
         {
             "cubes": cubes,
             "bulk_downloads": ordered_bulk_downloads,
-            "storage_url": f"{settings.AWS_S3_ENDPOINT_URL}/{settings.AWS_STORAGE_BUCKET_NAME}/media/{settings.BULK_DOWNLOAD_DIR}",
+            "storage_url": bulk_download_base_url(),
         },
     )
+
+
+def bulk_download_base_url():
+    """Public URL of the bulk download folder, without a trailing slash."""
+    if settings.AWS_S3_CUSTOM_DOMAIN:
+        base = f"https://{settings.AWS_S3_CUSTOM_DOMAIN}"
+    else:
+        # Path-style URL, e.g. the local minio container
+        base = f"{settings.AWS_S3_ENDPOINT_URL}/{settings.AWS_STORAGE_BUCKET_NAME}"
+    path = "/".join(part for part in ["media", settings.BULK_DOWNLOAD_DIR] if part)
+    return f"{base}/{path}"
 
 
 @xframe_options_exempt
