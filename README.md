@@ -11,6 +11,23 @@ In production, the two sites are served by one Django instance, using the hostna
 | Data exploration/download UI and API | https://municipaldata.treasury.gov.za/ | portal                      | 3               |
 
 
+## Tracing a missing cash balance
+
+The public scorecard shows calculated indicators. To check the underlying
+cash-flow figures, use the Treasury data portal and its
+[API documentation](https://municipaldata.treasury.gov.za/docs).
+
+For the municipality and financial year in question, look for audited actuals
+(`AUDA`) with a yearly period. The cash-balance calculation reads item `4200`
+from `cflow` or item `0430` from `cflow_v2`, depending on the data version.
+See the [cash-balance calculation](scorecard/profile_data/indicators/cash_balance.py)
+and the [source queries](scorecard/profile_data/api_data.py).
+
+If the source figure is absent, do not interpret the blank result as zero. If
+you report a discrepancy, include the municipality code (for example, `TSH`),
+financial year, scorecard link and whether the corresponding audited figure
+appears in the data portal.
+
 ## Local development setup
 
 
